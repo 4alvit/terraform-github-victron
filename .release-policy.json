@@ -25,11 +25,18 @@
   "visibility": "public",
   "single_entry_ci": true,
   "change_scope": {
-    "documentation_paths": ["GOVERNANCE.md", "ROADMAP.md", "STATE_MIGRATION.md"],
+    "documentation_paths": [
+      "GOVERNANCE.md",
+      "ROADMAP.md",
+      "STATE_MIGRATION.md"
+    ],
     "required_paths": [],
     "always_validate_workflows": [
       "codeql.yml",
       "trivy-fs.yml"
     ]
+  },
+  "release_concurrency": {
+    "queue": "single"
   }
 }
