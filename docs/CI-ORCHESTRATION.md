@@ -28,3 +28,24 @@ policy path no longer names a `pull_request_target` workflow. The live compariso
 secret the step is skipped with a warning and the offline drift tests still run in
 `scripts/ci.sh`.
 
+## Where validation runs
+
+This repository picks its runner with variables rather than with a ladder:
+`CI_RUNNER_MODE` decides whether a self-hosted provider is used at all, and
+`CI_RUNNER_LABELS` names the label set every job of the quality gate then asks
+for. The estate's order is fixed — GitHub-hosted, then run.cloud, then
+Blacksmith, and only if all three cannot start a job the private runner in k3s —
+and a repository on the last rung is saying so here, not only in its settings.
+
+Since 2026-12-15 every job runs on `["self-hosted","jit-ci-terraform-github-victron"]`,
+served by the jit runner broker (`4alvit/k3s-self-healing`,
+`deployments/16-jit-runner-broker`). The broker creates one runner per queued job
+and removes it when the job ends, so nothing idles between runs and a job is only
+ever taken by a runner created for it. Before the change the repository was on
+GitHub-hosted.
+
+Rollback is `CI_RUNNER_MODE=github` with `CI_RUNNER_LABELS` unset: GitHub-hosted
+needs no runner provisioned behind it. Any other label set requires a listener
+that is actually running — a label that names no runner leaves every job of the
+gate queued instead of failing, which reads as a broken workflow rather than a
+missing runner.
