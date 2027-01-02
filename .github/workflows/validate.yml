@@ -14,7 +14,7 @@ jobs:
     permissions:
       contents: read
       actions: write
-    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/runner-ladder.yml@fce928dafb0fc021d2da097d0b3e9f37fdd231b6
+    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/runner-ladder.yml@86f7596a7e0dc47c6c83fe88d396e199821f1a12
     with:
       gate-name: Repository validation
       python-version: "3.12"
