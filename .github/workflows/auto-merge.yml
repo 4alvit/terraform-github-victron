@@ -24,7 +24,7 @@ jobs:
     if: >-
       (github.event.action != 'edited' || github.event.changes.base) &&
       contains(fromJSON('["4alvit","californiantiramisu","dependabot[bot]","renovate[bot]"]'), github.event.pull_request.user.login)
-    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/auto-merge.yml@56f224a0e3f9209a15a3fdd0f27d4eae4be6ef19 # v0.1.21-beta.25
+    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/auto-merge.yml@fce928dafb0fc021d2da097d0b3e9f37fdd231b6 # v0.1.21-beta.25
     with:
       native-auto-merge: true
       required-status-checks: CodeQL,Trivy
